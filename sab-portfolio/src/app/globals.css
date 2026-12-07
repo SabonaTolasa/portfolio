@@ -1,0 +1,322 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    color-scheme: dark;
+  }
+
+  body {
+    background-color: #05070a;
+    color: #e2e8f0;
+    overflow-x: hidden;
+  }
+}
+
+/* Smooth, Responsive Hover Motion across Name, Titles, Headings, Cards, Fields, Chips & Buttons */
+.hover-title {
+  display: inline-block;
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+              color 0.25s ease,
+              text-shadow 0.25s ease;
+}
+.hover-title:hover {
+  transform: translateX(14px);
+  color: #38bdf8;
+  text-shadow: 0 0 28px rgba(56, 189, 248, 0.45);
+}
+
+.hover-name-badge {
+  display: inline-block;
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+              color 0.22s ease,
+              text-shadow 0.22s ease;
+}
+.hover-name-badge:hover {
+  transform: translateX(8px);
+  color: #38bdf8;
+  text-shadow: 0 0 18px rgba(56, 189, 248, 0.35);
+}
+
+.hover-heading {
+  transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1),
+              color 0.25s ease;
+}
+.hover-heading:hover {
+  transform: translateX(10px);
+  color: #38bdf8;
+}
+
+.hover-subtitle {
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+              color 0.22s ease,
+              text-shadow 0.22s ease;
+}
+.hover-subtitle:hover {
+  transform: translateX(10px);
+  color: #7dd3fc;
+  text-shadow: 0 0 20px rgba(56, 189, 248, 0.35);
+}
+
+.hover-text-block {
+  transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+              color 0.22s ease;
+}
+.hover-text-block:hover {
+  transform: translateX(8px);
+  color: #f8fafc;
+}
+
+.hover-bullet {
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+              color 0.2s ease;
+}
+.hover-bullet:hover {
+  transform: translateX(10px);
+  color: #ffffff;
+}
+
+.hover-card {
+  transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1),
+              border-color 0.25s ease,
+              box-shadow 0.25s ease,
+              background-color 0.25s ease;
+}
+.hover-card:hover {
+  transform: translateY(-7px);
+  border-color: rgba(56, 189, 248, 0.55);
+  box-shadow: 0 16px 34px -10px rgba(14, 165, 233, 0.28);
+}
+
+.hover-field-group {
+  transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.hover-field-group:hover,
+.hover-field-group:focus-within {
+  transform: translateX(9px);
+}
+
+.hover-input {
+  transition: transform 0.22s ease,
+              border-color 0.22s ease,
+              box-shadow 0.22s ease,
+              background-color 0.22s ease;
+}
+.hover-input:hover {
+  border-color: rgba(56, 189, 248, 0.6);
+  background-color: #080c14;
+  box-shadow: 0 6px 20px -4px rgba(14, 165, 233, 0.22);
+}
+.hover-input:focus {
+  border-color: #38bdf8;
+  box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.2);
+}
+
+.hover-btn {
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+              box-shadow 0.2s ease,
+              background-color 0.2s ease,
+              border-color 0.2s ease,
+              color 0.2s ease;
+}
+.hover-btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 24px -6px rgba(14, 165, 233, 0.4);
+}
+.hover-btn:active {
+  transform: translateY(0) scale(0.98);
+}
+
+.hover-nav-link {
+  position: relative;
+  transition: color 0.2s ease, transform 0.22s ease;
+}
+.hover-nav-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -4px;
+  width: 0;
+  height: 2px;
+  background-color: #38bdf8;
+  transition: width 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.hover-nav-link:hover {
+  transform: translateY(-2px);
+}
+.hover-nav-link:hover::after {
+  width: 100%;
+}
+
+.hover-chip {
+  transition: transform 0.22s ease, border-color 0.2s ease, color 0.2s ease;
+}
+.hover-chip:hover {
+  transform: translateY(-3px);
+  border-color: rgba(56, 189, 248, 0.55);
+  color: #7dd3fc;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hover-title,
+  .hover-name-badge,
+  .hover-heading,
+  .hover-subtitle,
+  .hover-text-block,
+  .hover-bullet,
+  .hover-card,
+  .hover-field-group,
+  .hover-input,
+  .hover-btn,
+  .hover-nav-link,
+  .hover-chip {
+    transition: none !important;
+    transform: none !important;
+  }
+}
+
+/* Strict Single-Page A4 CV Print Engine */
+@page {
+  size: A4 portrait;
+  margin: 7mm 9mm;
+}
+
+@media print {
+  .no-print,
+  .print-hide-extra,
+  #artwork,
+  #contact,
+  header,
+  footer,
+  #art-lightbox,
+  #mobile-menu,
+  .print-hide-snapshot {
+    display: none !important;
+  }
+
+  html,
+  body {
+    width: 100% !important;
+    height: auto !important;
+    background: #ffffff !important;
+    color: #0f172a !important;
+    font-size: 8.5pt !important;
+    line-height: 1.28 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  section {
+    background: #ffffff !important;
+    border: none !important;
+    padding: 3px 0 !important;
+    margin: 0 !important;
+    break-inside: avoid;
+  }
+
+  .print-hero-header {
+    padding-top: 0 !important;
+    padding-bottom: 4px !important;
+    border-bottom: 1.5px solid #0284c7 !important;
+  }
+
+  .print-container {
+    max-width: 100% !important;
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+  }
+
+  h1 {
+    font-size: 16pt !important;
+    line-height: 1.15 !important;
+    color: #0f172a !important;
+    margin-bottom: 1px !important;
+  }
+
+  .print-subtitle {
+    font-size: 9.5pt !important;
+    margin-bottom: 3px !important;
+  }
+
+  .print-summary {
+    font-size: 8.3pt !important;
+    line-height: 1.28 !important;
+    margin-bottom: 0 !important;
+    max-width: 100% !important;
+  }
+
+  h2 {
+    font-size: 9.5pt !important;
+    color: #0284c7 !important;
+    border-bottom: 1px solid #cbd5e1 !important;
+    padding-bottom: 1px !important;
+    margin-bottom: 4px !important;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+
+  h3,
+  h4 {
+    font-size: 8.6pt !important;
+    line-height: 1.2 !important;
+    color: #0f172a !important;
+  }
+
+  p,
+  li,
+  span,
+  div,
+  strong,
+  code {
+    color: #1e293b !important;
+    background: transparent !important;
+    transform: none !important;
+    text-shadow: none !important;
+  }
+
+  .print-card {
+    background: #f8fafc !important;
+    border: 1px solid #e2e8f0 !important;
+    box-shadow: none !important;
+    padding: 5px 8px !important;
+    border-radius: 4px !important;
+  }
+
+  ul.list-disc {
+    padding-left: 14px !important;
+    margin-top: 2px !important;
+  }
+
+  li {
+    font-size: 8.1pt !important;
+    line-height: 1.25 !important;
+  }
+
+  .print-two-col {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 6px !important;
+  }
+
+  .print-four-col {
+    display: grid !important;
+    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+    gap: 6px !important;
+  }
+
+  .print-four-col ul li {
+    font-size: 7.7pt !important;
+    line-height: 1.2 !important;
+  }
+
+  .print-reset-spacing {
+    margin-top: 4px !important;
+    margin-bottom: 2px !important;
+    padding-top: 4px !important;
+    border-top: none !important;
+  }
+}
